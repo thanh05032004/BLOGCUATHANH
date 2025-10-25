@@ -1,0 +1,650 @@
+﻿<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8">
+    <title>Đoàn Nguyễn Công Thành - CV</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="keywords" content="CV, portfolio, Đoàn Nguyễn Công Thành">
+    <meta name="description" content="Personal CV website">
+
+    <!-- Favicon -->
+    <link href="~/img/favicon.ico" rel="icon">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link href="https://fonts.googleapis.com/css2?family=Averia+Serif+Libre:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.0/css/all.min.css" rel="stylesheet">
+
+    <!-- Bootstrap (matching your original script) -->
+    <link href="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Optional libraries (placeholders kept from original) -->
+    <link href="~/lib/owlcarousel/assets/owl.carousel.min.css" rel="stylesheet">
+    <link href="~/lib/lightbox/css/lightbox.min.css" rel="stylesheet">
+
+    <style>
+        :root {
+            --green: #198754;
+            --green-600: #146c43;
+            --muted: #6c757d;
+            --bg: #ffffff;
+            --card-bg: #f8f9fa;
+            --max-width: 980px;
+            --base-font: 'Poppins', sans-serif;
+        }
+
+        html, body {
+            height: 100%;
+            font-family: var(--base-font);
+            background: #f1f5f9;
+        }
+
+        /* Wrapper layout: 1-column CV */
+        .wrapper {
+            display: flex;
+            justify-content: center;
+            padding: 30px 15px;
+        }
+
+        .content {
+            width: 100%;
+            max-width: var(--max-width);
+            background: var(--bg);
+            border-radius: 10px;
+            box-shadow: 0 6px 30px rgba(0,0,0,0.08);
+            overflow: hidden;
+        }
+
+        /* Sidebar top (profile image + basic info) kept as top block */
+        .profile-top {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 30px;
+            background: linear-gradient(90deg, rgba(25,135,84,0.06), rgba(25,135,84,0.02));
+            border-bottom: 6px solid rgba(25,135,84,0.08);
+        }
+
+            .profile-top img {
+                width: 150px;
+                height: 150px;
+                object-fit: cover;
+                border-radius: 50%;
+                border: 6px solid var(--green);
+                box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            }
+
+            .profile-top h1 {
+                margin-top: 14px;
+                margin-bottom: 6px;
+                font-size: 26px;
+                font-weight: 600;
+                color: var(--green-600);
+            }
+
+            .profile-top p.lead {
+                margin: 0;
+                font-size: 14px;
+                color: var(--muted);
+            }
+
+        /* Section separator / vách ngăn */
+        .section {
+            padding: 30px 36px;
+            position: relative;
+        }
+
+            .section + .section {
+                border-top: 6px solid rgba(25,135,84,0.05);
+            }
+
+            /* Left green vertical marker and title */
+            .section .section-title {
+                display: flex;
+                align-items: center;
+                margin-bottom: 18px;
+            }
+
+                .section .section-title .marker {
+                    width: 8px;
+                    height: 36px;
+                    background: var(--green);
+                    border-radius: 4px;
+                    margin-right: 14px;
+                    box-shadow: 0 2px 8px rgba(25,135,84,0.15);
+                }
+
+                .section .section-title h2 {
+                    margin: 0;
+                    font-size: 20px;
+                    font-weight: 600;
+                    color: var(--green-600);
+                }
+
+        /* Info grid */
+        .info-grid .row > div h5 {
+            display: inline-block;
+            margin-right: 8px;
+            color: var(--green);
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        /* Skills progress */
+        .skill .progress {
+            height: 10px;
+            background: rgba(0,0,0,0.05);
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .skill .progress-bar {
+            transition: width 0.8s ease;
+        }
+
+        /* Achievements carousel (horizontal scroll) */
+        .scroll-container {
+            overflow-x: auto;
+            overflow-y: visible;
+            display: flex;
+            gap: 18px;
+            padding-bottom: 8px;
+        }
+
+            .scroll-container::-webkit-scrollbar {
+                height: 8px;
+            }
+
+            .scroll-container::-webkit-scrollbar-thumb {
+                background: var(--green);
+                border-radius: 8px;
+            }
+
+        .achievement-card {
+            min-width: 300px;
+            max-width: 340px;
+            flex-shrink: 0;
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 14px;
+            text-align: center;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+        }
+
+            .achievement-card img {
+                width: 100%;
+                height: 170px;
+                object-fit: cover;
+                border-radius: 8px;
+            }
+
+        .btn-slide {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 10;
+            border-radius: 50%;
+            width: 42px;
+            height: 42px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+            background: #fff;
+            border: 1px solid rgba(0,0,0,0.06);
+        }
+
+            .btn-slide.left {
+                left: 8px;
+            }
+
+            .btn-slide.right {
+                right: 8px;
+            }
+
+        /* Blog cards and portfolio */
+        .blog-card, .portfolio-card {
+            width: 250px;
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 18px;
+            box-shadow: 0 6px 18px rgba(0,0,0,0.04);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: transform .25s ease, box-shadow .25s ease;
+        }
+
+            .blog-card:hover, .portfolio-card:hover {
+                transform: translateY(-6px);
+                box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+            }
+
+            /* Portfolio overlay */
+            .portfolio-card .portfolio-overlay {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                flex-direction: column;
+                opacity: 0;
+                transition: opacity .25s ease;
+                background: rgba(25,135,84,0.85);
+                border-radius: 10px;
+            }
+
+            .portfolio-card.position-relative:hover .portfolio-overlay {
+                opacity: 1;
+            }
+
+        /* Contact */
+        .contact-item i {
+            min-width: 36px;
+            text-align: center;
+            font-size: 18px;
+            color: var(--green);
+        }
+
+        /* Footer */
+        .site-footer {
+            background: var(--green-600);
+            color: #fff;
+            padding: 24px;
+            text-align: center;
+        }
+
+        /* Responsive tweaks */
+        @@media (max-width: 767px) {
+            .profile-top
+
+        {
+            padding: 20px;
+        }
+
+        .section {
+            padding: 18px;
+        }
+
+        .blog-card, .portfolio-card {
+            width: 100%;
+        }
+
+        .achievement-card {
+            min-width: 260px;
+        }
+
+        .btn-slide.left {
+            left: 2px;
+        }
+
+        .btn-slide.right {
+            right: 2px;
+        }
+
+        }
+    </style>
+</head>
+<body>
+    <div class="wrapper">
+        <div class="content">
+
+            <!-- PROFILE TOP -->
+            <div class="profile-top text-center">
+                <img src="img/123.jpg" alt="Ảnh đại diện">
+                <h1>Đoàn Nguyễn Công Thành</h1>
+                <p class="lead">Lập trình viên — Chuyên ngành: Công nghệ phần mềm</p>
+
+                <div class="d-flex align-items-center mt-3 gap-2">
+                    <a class="btn btn-sm btn-outline-light" href="#">Download CV</a>
+                    <a class="btn btn-sm btn-light" href="#contact">Contact Me</a>
+                </div>
+            </div>
+
+            <!-- ABOUT SECTION -->
+            <section class="section" id="about">
+                <div class="section-title">
+                    <div class="marker"></div>
+                    <h2>Đôi nét về bản thân</h2>
+                </div>
+
+                <div class="row info-grid">
+                    <div class="col-12">
+                        <p>Tôi tên Thành. Hiện tại, tôi đang là sinh viên năm 4 khoa Công nghệ thông tin của Đại học Hutech, chuyên ngành của tôi là Công nghệ phần mềm.</p>
+                    </div>
+
+                    <div class="col-12 mt-3">
+                        <div class="row">
+                            <div class="col-sm-6 py-1">
+                                <h5>Name:</h5> Đoàn Nguyễn Công Thành
+                            </div>
+                            <div class="col-sm-6 py-1">
+                                <h5>Birthday:</h5> 1 April 2003
+                            </div>
+                            <div class="col-sm-6 py-1">
+                                <h5>Phone:</h5> +84 123 456 789
+                            </div>
+                            <div class="col-sm-6 py-1">
+                                <h5>Email:</h5> congthanh@gmail.com
+                            </div>
+                            <div class="col-sm-6 py-1">
+                                <h5>Address:</h5> 342 Tên Lửa, HCM City, VietNan
+                            </div>
+                            <div class="col-sm-6 py-1">
+                                <h5>Freelance:</h5> Available
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SKILLS SECTION -->
+            <section class="section" id="skills">
+                <div class="section-title">
+                    <div class="marker"></div>
+                    <h2>Skills</h2>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <p class="mb-2">HTML</p>
+                                <p class="mb-2">95%</p>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width:95%" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <p class="mb-2">CSS</p>
+                                <p class="mb-2">85%</p>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width:85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <p class="mb-2">PHP</p>
+                                <p class="mb-2">90%</p>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width:90%" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="col-md-6">
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <p class="mb-2">Javascript</p>
+                                <p class="mb-2">90%</p>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width:90%" aria-valuenow="90" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <p class="mb-2">C++</p>
+                                <p class="mb-2">95%</p>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width:95%" aria-valuenow="95" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                        <div class="skill mb-4">
+                            <div class="d-flex justify-content-between">
+                                <p class="mb-2">C#</p>
+                                <p class="mb-2">85%</p>
+                            </div>
+                            <div class="progress">
+                                <div class="progress-bar" role="progressbar" style="width:85%" aria-valuenow="85" aria-valuemin="0" aria-valuemax="100"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ACHIEVEMENTS / EDUCATION SECTION -->
+            <section class="section" id="achievements">
+                <div class="section-title">
+                    <div class="marker"></div>
+                    <h2>Thành tích đạt được</h2>
+                </div>
+
+                <div class="position-relative">
+                    <button class="btn-slide left" id="slide-left" aria-label="slide left"><i class="fa fa-chevron-left"></i></button>
+                    <button class="btn-slide right" id="slide-right" aria-label="slide right"><i class="fa fa-chevron-right"></i></button>
+
+                    <div class="scroll-container" id="achieve-scroll">
+                        <div class="achievement-card text-center">
+                            <img src="~/img/Screenshot 2025-10-24 142216.png" alt="Networking Basics">
+                            <h5 class="mb-1 text-primary">Networking Basics</h5>
+                            <p class="text-muted">2025</p>
+                        </div>
+
+                        <div class="achievement-card text-center">
+                            <img src="~/img/Screenshot 2025-10-24 142154.png" alt="JavaScript Essentials 1">
+                            <h5 class="mb-1 text-primary">JavaScript Essentials 1</h5>
+                            <p class="text-muted">2025</p>
+                        </div>
+
+                        <div class="achievement-card text-center">
+                            <img src="~/img/Screenshot 2025-10-24 142205.png" alt="Web Designer">
+                            <h5 class="mb-1 text-primary">Web Designer</h5>
+                            <p class="text-muted">2025</p>
+                        </div>
+
+                        <!-- Bạn có thể thêm nhiều card khác tại đây -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- BLOG / POSTS -->
+            <section class="section" id="blog">
+                <div class="section-title">
+                    <div class="marker"></div>
+                    <h2>Bài Viết</h2>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-center gap-4">
+                    <div class="blog-card text-center p-4">
+                        <i class="fa fa-2x fa-laptop-code mx-auto mb-4 text-success"></i>
+                        <h5 class="mb-2">Java</h5>
+                        <p class="mb-3 flex-grow-1">Học ngôn ngữ Java cơ bản cho người mới: Bắt đầu từ đâu để đi đúng hướng?</p>
+                        <a href="https://codegym.vn/blog/hoc-ngon-ngu-java-co-ban/" target="_blank" class="btn btn-outline-success btn-sm mt-auto">Tìm hiểu thêm</a>
+                    </div>
+
+                    <div class="blog-card text-center p-4">
+                        <i class="fab fa-2x fa-android mx-auto mb-4 text-success"></i>
+                        <h5 class="mb-2">Java</h5>
+                        <p class="mb-3 flex-grow-1">Java là gì? - Tại sao bạn nên học lập trình Java?</p>
+                        <a href="https://topdev.vn/blog/tong-quan-ve-ngon-ngu-lap-trinh-java/" target="_blank" class="btn btn-outline-success btn-sm mt-auto">Tìm hiểu thêm</a>
+                    </div>
+
+                    <div class="blog-card text-center p-4">
+                        <i class="fa fa-2x fa-search mx-auto mb-4 text-warning"></i>
+                        <h5 class="mb-2">JavaScript</h5>
+                        <p class="mb-3 flex-grow-1">Javascript là gì? Tìm hiểu ngôn ngữ lập trình Javascript</p>
+                        <a href="https://freetuts.net/javascript-la-gi-viet-ung-dung-javascript-dau-tien-263.html" target="_blank" class="btn btn-outline-warning btn-sm mt-auto">Tìm hiểu thêm</a>
+                    </div>
+
+                    <div class="blog-card text-center p-4">
+                        <i class="fa fa-2x fa-edit mx-auto mb-4 text-warning"></i>
+                        <h5 class="mb-2">JavaScript</h5>
+                        <p class="mb-3 flex-grow-1">Lập Trình JavaScript Cơ Bản</p>
+                        <a href="https://fullstack.edu.vn/courses/javascript-co-ban" target="_blank" class="btn btn-outline-warning btn-sm mt-auto">Tìm hiểu thêm</a>
+                    </div>
+                </div>
+            </section>
+
+            <!-- PORTFOLIO / PROJECTS -->
+            <section class="section" id="portfolio">
+                <div class="section-title">
+                    <div class="marker"></div>
+                    <h2>Dự Án</h2>
+                </div>
+
+                <div class="d-flex flex-wrap justify-content-center gap-4">
+                    <div class="portfolio-card position-relative" style="width:280px; height:320px;">
+                        <img class="img-fluid w-100 rounded-top" src="img/Portfolio-1.jpg" alt="Web bán vé tàu hỏa" style="height:160px; object-fit:cover;">
+                        <div class="p-3">
+                            <h5 class="text-body">Làm web bán vé tàu hỏa</h5>
+                            <a href="https://github.com/Philongtran1811/WebdattauMetro" target="_blank" class="btn btn-outline-success btn-sm mt-2">Xem dự án</a>
+                        </div>
+                        <div class="portfolio-overlay d-flex flex-column align-items-center justify-content-center text-center">
+                            <h5 class="text-white mb-2">Làm web bán vé tàu hỏa</h5>
+                            <a href="https://github.com/Philongtran1811/WebdattauMetro" target="_blank" class="btn btn-outline-light btn-sm">Xem dự án</a>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-card position-relative" style="width:280px; height:320px;">
+                        <img class="img-fluid w-100 rounded-top" src="img/portfolio-2.jpg" alt="Web bán gói tập gym" style="height:160px; object-fit:cover;">
+                        <div class="p-3">
+                            <h5 class="text-body">Xây dựng website bán gói tập gym</h5>
+                            <a href="https://github.com/Philongtran1811/web-booking-gym" target="_blank" class="btn btn-outline-success btn-sm mt-2">Xem dự án</a>
+                        </div>
+                        <div class="portfolio-overlay d-flex flex-column align-items-center justify-content-center text-center">
+                            <h5 class="text-white mb-2">Xây dựng website bán gói tập gym</h5>
+                            <a href="https://github.com/Philongtran1811/web-booking-gym" target="_blank" class="btn btn-outline-light btn-sm">Xem dự án</a>
+                        </div>
+                    </div>
+
+                    <div class="portfolio-card position-relative" style="width:280px; height:320px;">
+                        <img class="img-fluid w-100 rounded-top" src="img/portfolio-3.jpg" alt="Web bán vé tàu metro" style="height:160px; object-fit:cover;">
+                        <div class="p-3">
+                            <h5 class="text-body">Xây dựng website bán vé tàu metro</h5>
+                            <a href="https://github.com/Philongtran1811/WebdattauMetro" target="_blank" class="btn btn-outline-success btn-sm mt-2">Xem dự án</a>
+                        </div>
+                        <div class="portfolio-overlay d-flex flex-column align-items-center justify-content-center text-center">
+                            <h5 class="text-white mb-2">Xây dựng website bán vé tàu metro</h5>
+                            <a href="https://github.com/Philongtran1811/WebdattauMetro" target="_blank" class="btn btn-outline-light btn-sm">Xem dự án</a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- CONTACT -->
+            <section class="section" id="contact">
+                <div class="section-title">
+                    <div class="marker"></div>
+                    <h2>Contact Me</h2>
+                </div>
+
+                <div class="d-flex flex-column align-items-center gap-3">
+                    <div class="contact-item d-flex align-items-center gap-2">
+                        <i class="fa fa-phone text-primary fa-lg"></i>
+                        <span>+84 123 456 789</span>
+                    </div>
+
+                    <div class="contact-item d-flex align-items-center gap-2">
+                        <i class="fa fa-envelope text-primary fa-lg"></i>
+                        <a href="mailto:example@gmail.com">congthanh@gmail.com</a>
+                    </div>
+
+                    <div class="contact-item d-flex align-items-center gap-2">
+                        <i class="fab fa-facebook text-primary fa-lg"></i>
+                        <a href="https://www.facebook.com/username" target="_blank">Facebook Profile</a>
+                    </div>
+
+                    <div class="contact-item d-flex align-items-center gap-2">
+                        <i class="fa fa-user text-primary fa-lg"></i>
+                        <span>Công Thành</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- FOOTER -->
+            <footer class="site-footer">
+                <div class="container">
+                    <div class="mb-3">
+                        <a class="btn btn-outline-light btn-square mr-2" href="#"><i class="fab fa-twitter"></i></a>
+                        <a class="btn btn-outline-light btn-square mr-2" href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a class="btn btn-outline-light btn-square mr-2" href="#"><i class="fab fa-linkedin-in"></i></a>
+                        <a class="btn btn-outline-light btn-square" href="#"><i class="fab fa-instagram"></i></a>
+                    </div>
+                    <p class="mb-0">&copy; All Rights Reserved. Designed by HTML Codex</p>
+                </div>
+            </footer>
+
+        </div>
+    </div>
+    @RenderBody()
+    <!-- Back to Top -->
+    <a href="#" class="back-to-top" style="position:fixed; right:20px; bottom:20px; background:var(--green); color:#fff; padding:10px 12px; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,0.12); text-decoration:none;"><i class="fa fa-angle-double-up"></i></a>
+
+    <!-- JS libs -->
+    <script src="https://code.jquery.com/jquery-3.4.1.min.js"></script>
+    <script src="https://stackpath.bootstrapcdn.com/bootstrap/4.4.1/js/bootstrap.bundle.min.js"></script>
+    <script src="~/lib/typed/typed.min.js"></script>
+    <script src="~/lib/easing/easing.min.js"></script>
+    <script src="~/lib/waypoints/waypoints.min.js"></script>
+    <script src="~/lib/owlcarousel/owl.carousel.min.js"></script>
+    <script src="~/lib/isotope/isotope.pkgd.min.js"></script>
+    <script src="~/lib/lightbox/js/lightbox.min.js"></script>
+
+    <!-- Contact JS (kept original references) -->
+    <script src="~/mail/jqBootstrapValidation.min.js"></script>
+    <script src="~/mail/contact.js"></script>
+
+    <!-- Inline JS: điều khiển nút trượt achievements + hiệu ứng typed (nếu có file typed.min.js) -->
+    <script>
+        // Scroll control for achievements
+        (function(){
+            const container = document.getElementById('achieve-scroll');
+            const leftBtn = document.getElementById('slide-left');
+            const rightBtn = document.getElementById('slide-right');
+
+            leftBtn.addEventListener('click', () => {
+                container.scrollBy({ left: -340, behavior: 'smooth' });
+            });
+            rightBtn.addEventListener('click', () => {
+                container.scrollBy({ left: 340, behavior: 'smooth' });
+            });
+
+            // Optional: hide buttons on small content
+            function toggleButtons(){
+                if (container.scrollWidth <= container.clientWidth + 4) {
+                    leftBtn.style.display = 'none';
+                    rightBtn.style.display = 'none';
+                } else {
+                    leftBtn.style.display = '';
+                    rightBtn.style.display = '';
+                }
+            }
+            window.addEventListener('load', toggleButtons);
+            window.addEventListener('resize', toggleButtons);
+        })();
+
+        // Optional typed text init (if typed.min.js is present)
+        (function(){
+            try {
+                const typedEl = document.querySelector('.typed-text-output');
+                const sourceEl = document.querySelector('.typed-text');
+                if (typedEl && sourceEl && window.Typed) {
+                    const strings = sourceEl.textContent.split(',');
+                    const typed = new Typed(typedEl, {
+                        strings: strings,
+                        typeSpeed: 80,
+                        backSpeed: 40,
+                        backDelay: 2000,
+                        loop: true
+                    });
+                }
+            } catch(e){
+                // ignore if typed not available
+            }
+        })();
+    </script>
+</body>
+</html>
